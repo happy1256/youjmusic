@@ -7,7 +7,20 @@ import {
   useRef,
   useState,
 } from "react";
-import { getProgress, pushRecent, saveProgress } from "./history";
+import { invoke } from "@tauri-apps/api/core";
+import { listen } from "@tauri-apps/api/event";
+import {
+  clearResume,
+  getResume,
+  pushRecent,
+  saveResume,
+  type ResumeState,
+} from "./history";
+
+/** 是否运行在 Tauri 桌面环境 (浏览器预览时跳过桌面 API) */
+function inTauri(): boolean {
+  return typeof window !== "undefined" && "__TAURI_INTERNALS__" in window;
+}
 
 export type PlayMode = "order" | "shuffle" | "repeat";
 
@@ -143,6 +156,49 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
     indexRef.current = index;
   }, [index]);
 
+  // 上次退出软件时保留的续播点 (只给那一首歌恢复一次)
+  const resumeRef = useRef<ResumeState | null | undefined>(undefined);
+  if (resumeRef.current === undefined) resumeRef.current = getResume();
+
+  /** 只在退出软件时调用: 把当前歌曲播放到的位置写进续播点 */
+  const saveCurrentResume = useCallback(() => {
+    const cur = currentRef.current;
+    const a = audioRef.current;
+    if (!cur || !a) return;
+    const t = a.currentTime || 0;
+    const d = Number.isFinite(a.duration) ? a.duration : 0;
+    if (d > 0 && t > 1 && t < d - 1) {
+      saveResume(cur.key, t);
+    } else if (d > 0 && t >= d - 1) {
+      // 已经播完: 清掉旧续播点
+      clearResume();
+    }
+  }, []);
+
+  // 退出软件 (托盘「退出」/ 窗口关闭) 时保存进度
+  useEffect(() => {
+    const onUnload = () => saveCurrentResume();
+    window.addEventListener("beforeunload", onUnload);
+    let un: (() => void) | undefined;
+    let dead = false;
+    if (inTauri()) {
+      listen("app-quit-requested", () => {
+        saveCurrentResume();
+        void invoke("quit_app").catch(() => {});
+      })
+        .then((f) => {
+          if (dead) f();
+          else un = f;
+        })
+        .catch(() => {});
+    }
+    return () => {
+      dead = true;
+      window.removeEventListener("beforeunload", onUnload);
+      un?.();
+    };
+  }, [saveCurrentResume]);
+
   // 初始化 audio 元素与事件
   useEffect(() => {
     const a = new Audio();
@@ -150,30 +206,26 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
     a.preload = "metadata";
     audioRef.current = a;
 
-    // 播放位置: 每 3 秒落一次盘 (退出/切歌后可续播)
-    let lastSave = 0;
+    // 播放中不再逐首写进度缓存: 切歌/来回切都从头播放,
+    // 只有退出软件时才把当前歌曲进度存成一条续播点 (见 saveCurrentResume)
     const onTime = () => {
-      const t = a.currentTime || 0;
-      setProgress(t);
-      const now = Date.now();
-      if (now - lastSave > 3000 && t > 1) {
-        lastSave = now;
-        const cur = currentRef.current;
-        if (cur) saveProgress(cur.key, t);
-      }
+      setProgress(a.currentTime || 0);
     };
     const onMeta = () => {
       const d = Number.isFinite(a.duration) ? a.duration : 0;
       setDuration(d);
       setLoading(false);
-      // 续播上次位置 (距离结尾 5 秒内不恢复, 当作播完了)
+      // 仅当这首歌就是上次退出时没播完的那首, 才恢复一次进度; 其它歌曲一律从头播放
       const cur = currentRef.current;
-      if (cur && d > 20) {
-        const saved = getProgress(cur.key);
-        if (saved > 5 && saved < d - 5) {
-          a.currentTime = saved;
-          setProgress(saved);
+      const r = resumeRef.current;
+      if (cur && r && r.key === cur.key && d > 20) {
+        if (r.t > 5 && r.t < d - 5) {
+          a.currentTime = r.t;
+          setProgress(r.t);
         }
+        // 续播点只生效一次, 之后切走再回来就从 0 开始
+        resumeRef.current = null;
+        clearResume();
       }
     };
     const onPlay = () => {
@@ -486,6 +538,43 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
     if (a) a.volume = v;
     setVolumeState(v);
   }, []);
+
+  // 同步播放状态到 Windows 任务栏缩略图工具栏 (上一首/播放暂停/下一首)
+  useEffect(() => {
+    if (!inTauri()) return;
+    const canPrev = !!current && !(index <= 0 && mode === "order");
+    const canNext =
+      !!current && !(index >= queue.length - 1 && mode === "order");
+    void invoke("update_taskbar", {
+      title: current?.title ?? "",
+      artist: current?.artist ?? "",
+      cover: current?.cover ?? "",
+      playing,
+      canPrev,
+      canNext,
+    }).catch(() => {});
+  }, [current, playing, index, queue.length, mode]);
+
+  // 任务栏缩略图按钮点击 -> 播放器操作
+  useEffect(() => {
+    if (!inTauri()) return;
+    let un: (() => void) | undefined;
+    let dead = false;
+    listen<string>("taskbar-action", (e) => {
+      if (e.payload === "prev") prev();
+      else if (e.payload === "next") next();
+      else if (e.payload === "toggle") toggle();
+    })
+      .then((f) => {
+        if (dead) f();
+        else un = f;
+      })
+      .catch(() => {});
+    return () => {
+      dead = true;
+      un?.();
+    };
+  }, [prev, next, toggle]);
 
   return (
     <Ctx.Provider

@@ -1,6 +1,6 @@
 [package]
 name = "youzi-qq-music"
-version = "0.1.1"
+version = "0.1.2"
 description = "QQ音乐搜索、下载、解密一体化客户端"
 authors = ["youzi"]
 edition = "2021"
@@ -13,7 +13,7 @@ crate-type = ["staticlib", "cdylib", "rlib"]
 tauri-build = { version = "2", features = [] }
 
 [dependencies]
-tauri = { version = "2", features = ["protocol-asset"] }
+tauri = { version = "2", features = ["protocol-asset", "tray-icon"] }
 tauri-plugin-dialog = "2"
 tauri-plugin-fs = "2"
 tauri-plugin-opener = "2"
@@ -30,6 +30,7 @@ aes = "0.8"
 md-5 = "0.10"
 sha2 = "0.10"
 bytes = "1"
+image = { version = "0.25", default-features = false, features = ["jpeg", "png"] }
 # Windows 进程内存读取
 [target.'cfg(windows)'.dependencies]
 windows = { version = "0.58", features = [
@@ -39,6 +40,11 @@ windows = { version = "0.58", features = [
   "Win32_System_Threading",
   "Win32_System_Memory",
   "Win32_System_SystemInformation",
+  "Win32_System_Com",
+  "Win32_UI_Shell",
+  "Win32_UI_WindowsAndMessaging",
+  "Win32_Graphics_Gdi",
+  "Win32_Graphics_Dwm",
 ] }
 
 [profile.release]

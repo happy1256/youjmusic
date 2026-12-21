@@ -1,11 +1,9 @@
 // 本地记忆: 播放进度 / 最近播放 / 搜索历史 (都存在 localStorage, 不需要后端)
 import type { PlayerTrack } from "./player";
 
-const P_KEY = "youzi.progress.map";
 const R_KEY = "youzi.recent";
 const S_KEY = "youzi.search.history";
 
-const MAX_PROGRESS = 300;
 const MAX_RECENT = 60;
 const MAX_SEARCH = 16;
 
@@ -26,38 +24,37 @@ function writeJson(key: string, v: unknown) {
   }
 }
 
-// ---------------- 播放进度 ----------------
+// ---------------- 播放进度 (只在退出软件时保存一条"上次没播完"的续播点) ----------------
 
-type ProgressMap = Record<string, { t: number; at: number }>;
+const RESUME_KEY = "youzi.resume.v1";
 
-/** 记录某首的播放位置 (秒) */
-export function saveProgress(key: string, t: number) {
-  if (!key || !Number.isFinite(t) || t < 0) return;
-  const m = readJson<ProgressMap>(P_KEY, {});
-  m[key] = { t, at: Date.now() };
-  const keys = Object.keys(m);
-  if (keys.length > MAX_PROGRESS) {
-    keys
-      .sort((a, b) => m[a].at - m[b].at)
-      .slice(0, keys.length - MAX_PROGRESS)
-      .forEach((k) => delete m[k]);
-  }
-  writeJson(P_KEY, m);
+export interface ResumeState {
+  /** 曲目 key */
+  key: string;
+  /** 退出时播放到的秒数 */
+  t: number;
+  at: number;
 }
 
-/** 读上次位置 (不足 5 秒的不返回, 认为是"刚开始就关了") */
-export function getProgress(key: string): number {
-  const m = readJson<ProgressMap>(P_KEY, {});
-  const v = m[key];
-  return v && v.t > 5 ? v.t : 0;
+/** 退出软件时保存当前歌曲的播放进度 (覆盖旧记录, 只为上次没播完的那首保留) */
+export function saveResume(key: string, t: number) {
+  if (!key || !Number.isFinite(t) || t <= 0) return;
+  writeJson(RESUME_KEY, { key, t, at: Date.now() } satisfies ResumeState);
 }
 
-/** 清掉某首的进度 (播完后/不想续播) */
-export function clearProgress(key: string) {
-  const m = readJson<ProgressMap>(P_KEY, {});
-  if (m[key]) {
-    delete m[key];
-    writeJson(P_KEY, m);
+/** 读取上次退出时未播完歌曲的续播点 */
+export function getResume(): ResumeState | null {
+  const r = readJson<ResumeState | null>(RESUME_KEY, null);
+  if (!r || typeof r.key !== "string" || !Number.isFinite(r.t)) return null;
+  return r;
+}
+
+/** 续播点只生效一次: 那首歌恢复播放过 / 播完后清掉 */
+export function clearResume() {
+  try {
+    localStorage.removeItem(RESUME_KEY);
+  } catch {
+    /* ignore */
   }
 }
 
