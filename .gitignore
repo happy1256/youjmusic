@@ -1,0 +1,21 @@
+# dependencies
+node_modules/
+
+# build outputs
+dist/
+src-tauri/target/
+
+# generated schemas / local workspace data
+src-tauri/gen/schemas/
+.workbuddy/
+work/
+
+# local test / design assets (not needed to build)
+背景图*.jpg
+柚子音乐耳机图标.png
+generated-images/
+
+# logs & OS files
+*.log
+.DS_Store
+Thumbs.db

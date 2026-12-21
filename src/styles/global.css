@@ -1,0 +1,759 @@
+/* ============================================================
+   youzi-qq-music 全局样式
+   风格: 柚子主题 · 深紫底 + 柚子黄 + 青绿点缀 · 玻璃拟态大圆角
+   ============================================================ */
+
+:root {
+  /* 底色 */
+  --bg-0: #161020;
+  --bg-1: #1e1629;
+  --bg-2: #271d33;
+  --bg-3: #32253f;
+
+  /* 玻璃层 */
+  --glass: rgba(255, 255, 255, 0.055);
+  --glass-2: rgba(255, 255, 255, 0.085);
+  --glass-hover: rgba(255, 255, 255, 0.12);
+  --stroke: rgba(255, 255, 255, 0.09);
+  --stroke-strong: rgba(255, 255, 255, 0.18);
+
+  /* 文字 */
+  --text: #f4f0f9;
+  --text-2: #b6acc4;
+  --text-3: #7e738d;
+
+  /* 品牌色: 柚子黄 -> 橙 */
+  --brand: #ffc93c;
+  --brand-2: #ff9f43;
+  --brand-soft: rgba(255, 201, 60, 0.16);
+  --brand-grad: linear-gradient(135deg, #ffd75e 0%, #ff9f43 100%);
+  /* 青绿点缀 */
+  --mint: #63d8c6;
+  --mint-soft: rgba(99, 216, 198, 0.16);
+
+  --danger: #ff6f6f;
+  --danger-soft: rgba(255, 111, 111, 0.14);
+  --success: #65d98f;
+
+  /* 背景光晕 (主题相关) */
+  --glow-a: rgba(255, 168, 60, 0.16);
+  --glow-b: rgba(99, 216, 198, 0.13);
+  --glow-c: rgba(167, 108, 255, 0.14);
+  --app-bg: linear-gradient(160deg, #1a1226 0%, #161020 48%, #120d1b 100%);
+  --panel-bg: linear-gradient(165deg, #2a2037 0%, #201827 100%);
+  --bar-bg: rgba(28, 20, 38, 0.82);
+
+  /* 圆角 */
+  --r-sm: 10px;
+  --r-md: 14px;
+  --r-lg: 20px;
+  --r-xl: 26px;
+
+  /* 阴影 */
+  --sh-sm: 0 2px 8px rgba(0, 0, 0, 0.22);
+  --sh-md: 0 8px 28px rgba(0, 0, 0, 0.32);
+  --sh-lg: 0 20px 60px rgba(0, 0, 0, 0.45);
+  --sh-brand: 0 8px 24px rgba(255, 168, 60, 0.28);
+
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI",
+    "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* html 也上底色: 否则窗口边缘/标题栏下会透出 WebView 默认白底 */
+html {
+  background: var(--bg-0);
+  color-scheme: dark;
+}
+
+body {
+  color: var(--text);
+  font-size: 14px;
+  background: var(--bg-0);
+  /* 光晕 + 渐变, 颜色由主题变量控制 */
+  background-image:
+    radial-gradient(1100px 620px at 6% -12%, var(--glow-a), transparent 62%),
+    radial-gradient(900px 560px at 104% 108%, var(--glow-b), transparent 60%),
+    radial-gradient(760px 520px at 78% -8%, var(--glow-c), transparent 65%),
+    var(--app-bg);
+  background-attachment: fixed;
+}
+
+/* ============================================================
+   主题: 青绿活泼 · 高级简雅 (data-theme="mint")
+   仅覆盖颜色变量, 布局与组件样式全部复用
+   ============================================================ */
+[data-theme="mint"] {
+  --bg-0: #0b1a18;
+  --bg-1: #0f2320;
+  --bg-2: #132f2a;
+  --bg-3: #1a3d37;
+
+  --glass: rgba(255, 255, 255, 0.06);
+  --glass-2: rgba(255, 255, 255, 0.095);
+  --glass-hover: rgba(255, 255, 255, 0.14);
+  --stroke: rgba(180, 255, 238, 0.1);
+  --stroke-strong: rgba(180, 255, 238, 0.2);
+
+  --text: #edf9f5;
+  --text-2: #a5c6bd;
+  --text-3: #6d8f88;
+
+  --brand: #3ee0b0;
+  --brand-2: #14b48c;
+  --brand-soft: rgba(62, 224, 176, 0.15);
+  --brand-grad: linear-gradient(135deg, #6ef3c9 0%, #14b48c 100%);
+
+  --mint: #8fe8ff;
+  --mint-soft: rgba(143, 232, 255, 0.15);
+
+  --danger: #ff8080;
+  --danger-soft: rgba(255, 128, 128, 0.13);
+  --success: #57e39b;
+
+  --glow-a: rgba(23, 185, 143, 0.2);
+  --glow-b: rgba(143, 232, 255, 0.14);
+  --glow-c: rgba(80, 255, 200, 0.1);
+  --app-bg: linear-gradient(160deg, #0d2420 0%, #0b1a18 50%, #08120f 100%);
+  --panel-bg: linear-gradient(165deg, #14302b 0%, #0e211e 100%);
+  --bar-bg: rgba(14, 34, 30, 0.84);
+
+  --sh-brand: 0 8px 24px rgba(20, 180, 140, 0.3);
+}
+
+/* ============================================================
+   深海蓝 (ocean)
+   ============================================================ */
+[data-theme="ocean"] {
+  --bg-0: #0a111c;
+  --bg-1: #0e1725;
+  --bg-2: #122032;
+  --bg-3: #182a40;
+
+  --glass: rgba(255, 255, 255, 0.055);
+  --glass-2: rgba(255, 255, 255, 0.09);
+  --glass-hover: rgba(255, 255, 255, 0.13);
+  --stroke: rgba(150, 200, 255, 0.1);
+  --stroke-strong: rgba(150, 200, 255, 0.2);
+
+  --text: #eef5fd;
+  --text-2: #a6bdd6;
+  --text-3: #6f8399;
+
+  --brand: #4fa8ff;
+  --brand-2: #2f7fd8;
+  --brand-soft: rgba(79, 168, 255, 0.16);
+  --brand-grad: linear-gradient(135deg, #6fbcff 0%, #2f7fd8 100%);
+
+  --mint: #5ce0d0;
+  --mint-soft: rgba(92, 224, 208, 0.15);
+
+  --danger: #ff7b7b;
+  --danger-soft: rgba(255, 123, 123, 0.13);
+  --success: #57e39b;
+
+  --glow-a: rgba(64, 140, 255, 0.22);
+  --glow-b: rgba(92, 224, 208, 0.13);
+  --glow-c: rgba(120, 90, 255, 0.12);
+  --app-bg: linear-gradient(160deg, #0f1c2e 0%, #0a111c 50%, #070c14 100%);
+  --panel-bg: linear-gradient(165deg, #14243a 0%, #0d1826 100%);
+  --bar-bg: rgba(10, 22, 36, 0.85);
+
+  --sh-brand: 0 8px 24px rgba(47, 127, 216, 0.32);
+}
+
+/* ============================================================
+   落日暖橙 (ember)
+   ============================================================ */
+[data-theme="ember"] {
+  --bg-0: #17100d;
+  --bg-1: #211610;
+  --bg-2: #2b1d16;
+  --bg-3: #38271d;
+
+  --glass: rgba(255, 255, 255, 0.055);
+  --glass-2: rgba(255, 255, 255, 0.09);
+  --glass-hover: rgba(255, 255, 255, 0.13);
+  --stroke: rgba(255, 200, 160, 0.1);
+  --stroke-strong: rgba(255, 200, 160, 0.2);
+
+  --text: #fbf2ea;
+  --text-2: #cbb2a0;
+  --text-3: #93796a;
+
+  --brand: #e8722f;
+  --brand-2: #c8551c;
+  --brand-soft: rgba(232, 114, 47, 0.16);
+  --brand-grad: linear-gradient(135deg, #ff9250 0%, #c8551c 100%);
+
+  --mint: #ffcc7a;
+  --mint-soft: rgba(255, 204, 122, 0.15);
+
+  --danger: #ff7373;
+  --danger-soft: rgba(255, 115, 115, 0.13);
+  --success: #7fd98f;
+
+  --glow-a: rgba(232, 114, 47, 0.2);
+  --glow-b: rgba(255, 204, 122, 0.13);
+  --glow-c: rgba(200, 85, 28, 0.12);
+  --app-bg: linear-gradient(160deg, #241812 0%, #17100d 50%, #0f0a08 100%);
+  --panel-bg: linear-gradient(165deg, #2e2018 0%, #1d1410 100%);
+  --bar-bg: rgba(26, 17, 13, 0.86);
+
+  --sh-brand: 0 8px 24px rgba(200, 85, 28, 0.32);
+}
+
+/* ============================================================
+   晨光 (day) —— 亮色
+   ============================================================ */
+[data-theme="day"] {
+  color-scheme: light;
+  --bg-0: #f3f1f8;
+  --bg-1: #ffffff;
+  --bg-2: #ece9f4;
+  --bg-3: #e1dcee;
+
+  --glass: rgba(28, 20, 46, 0.045);
+  --glass-2: rgba(28, 20, 46, 0.07);
+  --glass-hover: rgba(28, 20, 46, 0.09);
+  --stroke: rgba(28, 20, 46, 0.1);
+  --stroke-strong: rgba(28, 20, 46, 0.2);
+
+  --text: #1f1830;
+  --text-2: #524468;
+  --text-3: #8a7d9c;
+
+  --brand: #7c4dff;
+  --brand-2: #5c2fd6;
+  --brand-soft: rgba(124, 77, 255, 0.12);
+  --brand-grad: linear-gradient(135deg, #9668ff 0%, #5c2fd6 100%);
+
+  --mint: #0f9e86;
+  --mint-soft: rgba(15, 158, 134, 0.12);
+
+  --danger: #d84343;
+  --danger-soft: rgba(216, 67, 67, 0.1);
+  --success: #1f9e5a;
+
+  --glow-a: rgba(124, 77, 255, 0.1);
+  --glow-b: rgba(15, 158, 134, 0.08);
+  --glow-c: rgba(255, 140, 60, 0.08);
+  --app-bg: linear-gradient(160deg, #fbfaff 0%, #f3f1f8 55%, #eae6f5 100%);
+  --panel-bg: linear-gradient(165deg, #ffffff 0%, #f4f1fb 100%);
+  --bar-bg: rgba(255, 255, 255, 0.9);
+
+  --sh-brand: 0 8px 24px rgba(92, 47, 214, 0.2);
+}
+
+/* ============================================================
+   奶油 (cream) —— 亮暖色
+   ============================================================ */
+[data-theme="cream"] {
+  color-scheme: light;
+  --bg-0: #fbf5e9;
+  --bg-1: #fffdf8;
+  --bg-2: #f5ecdb;
+  --bg-3: #ecdfc8;
+
+  --glass: rgba(60, 42, 22, 0.045);
+  --glass-2: rgba(60, 42, 22, 0.07);
+  --glass-hover: rgba(60, 42, 22, 0.09);
+  --stroke: rgba(60, 42, 22, 0.11);
+  --stroke-strong: rgba(60, 42, 22, 0.2);
+
+  --text: #3a2b1a;
+  --text-2: #6d5842;
+  --text-3: #9c8a74;
+
+  --brand: #c96a1f;
+  --brand-2: #a1500f;
+  --brand-soft: rgba(201, 106, 31, 0.13);
+  --brand-grad: linear-gradient(135deg, #e88e3e 0%, #a1500f 100%);
+
+  --mint: #1d8a6a;
+  --mint-soft: rgba(29, 138, 106, 0.12);
+
+  --danger: #c8392f;
+  --danger-soft: rgba(200, 57, 47, 0.1);
+  --success: #3f8f4a;
+
+  --glow-a: rgba(232, 142, 62, 0.14);
+  --glow-b: rgba(29, 138, 106, 0.08);
+  --glow-c: rgba(255, 205, 120, 0.16);
+  --app-bg: linear-gradient(160deg, #fffdf7 0%, #fbf5e9 55%, #f3ead9 100%);
+  --panel-bg: linear-gradient(165deg, #fffdf9 0%, #f8f1e3 100%);
+  --bar-bg: rgba(255, 252, 245, 0.92);
+
+  --sh-brand: 0 8px 24px rgba(161, 80, 15, 0.2);
+}
+
+/* 青绿主题下导航选中项用深色字 */
+[data-theme="mint"] .nav-item.active {
+  color: #04201a;
+}
+[data-theme="mint"] .nav-item.active .nav-badge {
+  background: rgba(4, 32, 26, 0.2);
+  color: #04201a;
+}
+[data-theme="mint"] .primary-btn,
+[data-theme="mint"] .search-go,
+[data-theme="mint"] .pb-btn.play,
+[data-theme="mint"] .pv-ctrl.play {
+  color: #04201a;
+}
+[data-theme="mint"] .logo-mark {
+  color: #04201a;
+}
+[data-theme="mint"] .search-hero-title {
+  background: linear-gradient(100deg, #eafff8 10%, #6ef3c9 55%, #14b48c 95%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* 滚动条 */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 99px;
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.22);
+  background-clip: content-box;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: inherit;
+}
+input,
+select {
+  font-family: inherit;
+  color: inherit;
+}
+input:focus,
+select:focus {
+  outline: none;
+}
+
+.ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------------- 按钮 ---------------- */
+
+.primary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: 99px;
+  background: var(--brand-grad);
+  color: #2b1a00;
+  font-weight: 650;
+  font-size: 13.5px;
+  box-shadow: var(--sh-brand);
+  transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
+}
+.primary-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 30px rgba(255, 168, 60, 0.4);
+  filter: brightness(1.04);
+}
+.primary-btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+.primary-btn:disabled {
+  opacity: 0.55;
+  cursor: default;
+  box-shadow: none;
+}
+
+.ghost-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 9px 16px;
+  border-radius: 99px;
+  background: var(--glass);
+  border: 1px solid var(--stroke);
+  color: var(--text-2);
+  font-size: 13px;
+  white-space: nowrap;
+  transition: all 0.16s ease;
+}
+.ghost-btn:hover:not(:disabled) {
+  background: var(--glass-hover);
+  color: var(--text);
+  border-color: var(--stroke-strong);
+}
+.ghost-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.icon-btn {
+  width: 30px;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9px;
+  color: var(--text-3);
+  font-size: 14px;
+  transition: all 0.15s ease;
+}
+.icon-btn:hover {
+  background: var(--glass-hover);
+  color: var(--text);
+}
+
+.danger-text {
+  color: var(--danger);
+}
+
+/* ---------------- 输入 ---------------- */
+
+.text-input {
+  width: 100%;
+  padding: 11px 16px;
+  border-radius: 99px;
+  background: var(--glass);
+  border: 1px solid var(--stroke);
+  color: var(--text);
+  font-size: 13.5px;
+  transition: all 0.16s ease;
+}
+.text-input::placeholder {
+  color: var(--text-3);
+}
+.text-input:focus {
+  border-color: rgba(255, 201, 60, 0.5);
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 0 0 3px rgba(255, 201, 60, 0.1);
+}
+
+.select-pill {
+  padding: 9px 30px 9px 14px;
+  border-radius: 99px;
+  background: var(--glass);
+  border: 1px solid var(--stroke);
+  color: var(--text-2);
+  font-size: 13px;
+  appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, var(--text-3) 50%),
+    linear-gradient(135deg, var(--text-3) 50%, transparent 50%);
+  background-position: calc(100% - 16px) 50%, calc(100% - 11px) 50%;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+.select-pill:hover {
+  background-color: var(--glass-2);
+  color: var(--text);
+}
+.select-pill option {
+  background: var(--bg-2);
+  color: var(--text);
+}
+
+/* ---------------- 玻璃卡片 ---------------- */
+
+.glass-card {
+  background: var(--glass);
+  border: 1px solid var(--stroke);
+  border-radius: var(--r-lg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* ---------------- 加载圈 ---------------- */
+
+.spinner-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.spinner {
+  display: inline-block;
+  border-style: solid;
+  border-color: rgba(255, 255, 255, 0.16);
+  border-top-color: var(--brand);
+  border-radius: 50%;
+  animation: spin 0.72s linear infinite;
+}
+.spinner-label {
+  font-size: 13px;
+  color: var(--text-2);
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.loading-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 70px 0;
+  color: var(--text-2);
+  font-size: 13px;
+}
+
+/* ---------------- 弹层 ---------------- */
+
+.modal-mask {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(10, 6, 16, 0.62);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 0.16s ease;
+}
+.modal-card {
+  max-width: 92vw;
+  max-height: 84vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--panel-bg);
+  border: 1px solid var(--stroke-strong);
+  border-radius: var(--r-xl);
+  box-shadow: var(--sh-lg);
+  animation: popIn 0.18s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+.modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 20px 12px;
+}
+.modal-head h3 {
+  font-size: 15.5px;
+  font-weight: 650;
+}
+.modal-body {
+  padding: 4px 20px 16px;
+  overflow-y: auto;
+  font-size: 13.5px;
+  color: var(--text-2);
+  line-height: 1.65;
+}
+.modal-foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 14px 20px 18px;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(6px);
+  }
+}
+
+/* ---------------- 封面 ---------------- */
+
+.cover-img {
+  display: block;
+  object-fit: cover;
+  background: var(--bg-3);
+}
+.cover-fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(140deg, #3a2c4a, #2a2036);
+  color: var(--text-3);
+  font-size: 22px;
+  user-select: none;
+}
+
+/* ---------------- 空状态 ---------------- */
+
+.empty-state {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  text-align: center;
+  padding: 40px;
+}
+.empty-state h2 {
+  font-size: 19px;
+  font-weight: 650;
+  color: var(--text);
+}
+.empty-state p {
+  font-size: 13.5px;
+  color: var(--text-3);
+  max-width: 440px;
+  line-height: 1.7;
+}
+.empty-icon {
+  font-size: 44px;
+  filter: drop-shadow(0 8px 20px rgba(255, 168, 60, 0.3));
+}
+
+.gate-hint {
+  font-size: 12px;
+  color: var(--text-3);
+  opacity: 0.85;
+  margin-top: 4px;
+}
+
+/* ---------------- 通用列表行 ---------------- */
+
+.row-hover {
+  transition: background 0.14s ease;
+}
+.row-hover:hover {
+  background: var(--glass);
+}
+
+
+/* ============================================================
+   列表拖拽排序 (本地音乐 / 歌单曲目)
+   ============================================================ */
+
+.drag-handle {
+  width: 16px;
+  flex-shrink: 0;
+  text-align: center;
+  color: var(--text-3);
+  font-size: 15px;
+  line-height: 1;
+  cursor: grab;
+  opacity: 0.45;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: opacity 0.14s ease, color 0.14s ease;
+}
+.drag-handle:active {
+  cursor: grabbing;
+}
+
+/* 行 hover 或拖动时手柄变清晰 */
+.lib-row:hover .drag-handle,
+.pl-track:hover .drag-handle,
+.lib-row.dragging .drag-handle,
+.pl-track.dragging .drag-handle {
+  opacity: 1;
+  color: var(--text-2);
+}
+
+/* 拖拽中的行 */
+.lib-row.dragging,
+.pl-track.dragging {
+  opacity: 0.4;
+}
+
+/* 拖到目标行: 顶部插入指示线 */
+.lib-row.drag-over,
+.pl-track.drag-over {
+  box-shadow: inset 0 2px 0 0 var(--brand);
+}
+
+
+/* 拖拽排序进行中: 禁止选中文字, 光标保持抓取态 */
+body.drag-sorting,
+body.drag-sorting * {
+  user-select: none !important;
+  -webkit-user-select: none !important;
+  cursor: grabbing !important;
+}
+
+/* ============================================================
+   品牌底部为深色时, 前景改白色 (深棕字只在亮色品牌上可读)
+   ocean / ember / day / cream 的 brand-grad 都偏深
+   ============================================================ */
+[data-theme="ocean"] .primary-btn,
+[data-theme="ember"] .primary-btn,
+[data-theme="day"] .primary-btn,
+[data-theme="cream"] .primary-btn,
+[data-theme="ocean"] .nav-item.active,
+[data-theme="ember"] .nav-item.active,
+[data-theme="day"] .nav-item.active,
+[data-theme="cream"] .nav-item.active,
+[data-theme="ocean"] .search-go,
+[data-theme="ember"] .search-go,
+[data-theme="day"] .search-go,
+[data-theme="cream"] .search-go,
+[data-theme="ocean"] .pb-btn.play,
+[data-theme="ember"] .pb-btn.play,
+[data-theme="day"] .pb-btn.play,
+[data-theme="cream"] .pb-btn.play,
+[data-theme="ocean"] .pv-ctrl.play,
+[data-theme="ember"] .pv-ctrl.play,
+[data-theme="day"] .pv-ctrl.play,
+[data-theme="cream"] .pv-ctrl.play,
+[data-theme="ocean"] .src-btn.active,
+[data-theme="ember"] .src-btn.active,
+[data-theme="day"] .src-btn.active,
+[data-theme="cream"] .src-btn.active {
+  color: #fff;
+}
+[data-theme="ocean"] .nav-item.active .nav-badge,
+[data-theme="ember"] .nav-item.active .nav-badge,
+[data-theme="day"] .nav-item.active .nav-badge,
+[data-theme="cream"] .nav-item.active .nav-badge {
+  background: rgba(255, 255, 255, 0.24);
+  color: #fff;
+}
+/* 亮色主题: 徽章/玻璃块在浅底上要稍微加深才看得见 */
+[data-theme="day"] .lib-badge,
+[data-theme="cream"] .lib-badge,
+[data-theme="day"] .quality-badge,
+[data-theme="cream"] .quality-badge {
+  filter: saturate(1.15) brightness(0.95);
+}
+/* 亮色主题: 弹窗遮罩不要发灰白 */
+[data-theme="day"] .modal-mask,
+[data-theme="cream"] .modal-mask {
+  background: rgba(40, 30, 60, 0.4);
+}

@@ -1,0 +1,92 @@
+// youzi-qq-music 核心库
+// 模块划分:
+//   qmc2      - QMC2 解密算法 (MapCipher / RC4Cipher / TEA / parse_ekey)
+//   footer    - musicex 容器 footer 解析
+//   process   - Windows 进程内存扫描 (抓 authst / uin)
+//   api       - QQ 音乐接口 (搜索 / 下载链接 / ekey)
+//   download  - 下载 + 解密 + 转码流水线
+
+pub mod api;
+pub mod config;
+pub mod download;
+pub mod footer;
+pub mod library;
+pub mod playlist;
+pub mod qqlist;
+pub mod netease;
+pub mod process;
+pub mod qmc2;
+
+use tauri::Manager;
+
+#[tauri::command]
+fn greet(name: &str) -> String {
+    format!("Hello, {}! youzi-qq-music is running", name)
+}
+
+#[cfg_attr(mobile, tauri::mobile_entry_point)]
+pub fn run() {
+    tauri::Builder::default()
+        .plugin(tauri_plugin_dialog::init())
+        .plugin(tauri_plugin_fs::init())
+        .plugin(tauri_plugin_opener::init())
+        .invoke_handler(tauri::generate_handler![
+            greet,
+            // 搜索
+            api::search_song,
+            // 登录态
+            process::grab_login_state_cmd,
+            // 下载
+            download::download_and_unlock_cmd,
+            // footer
+            footer::parse_footer_cmd,
+            // 本地库
+            library::scan_local_audio_cmd,
+            library::read_lyric_cmd,
+            library::delete_local_track_cmd,
+            library::reorder_local_tracks_cmd,
+            library::open_folder_cmd,
+            library::find_duplicate_tracks_cmd,
+            library::cleanup_duplicate_tracks_cmd,
+            // 设置
+            config::get_settings_cmd,
+            config::save_settings_cmd,
+            config::migrate_output_dir_cmd,
+            // 歌单
+            playlist::list_playlists_cmd,
+            playlist::create_playlist_cmd,
+            playlist::rename_playlist_cmd,
+            playlist::delete_playlist_cmd,
+            playlist::list_playlist_tracks_cmd,
+            playlist::add_track_to_playlist_cmd,
+            playlist::remove_track_from_playlist_cmd,
+            playlist::set_playlist_cover_cmd,
+            playlist::reorder_playlist_tracks_cmd,
+            playlist::mark_playlist_track_downloaded_cmd,
+            playlist::reorder_playlists_cmd,
+            // QQ 音乐歌单导入
+            qqlist::list_qq_playlists_cmd,
+            qqlist::import_qq_playlist_cmd,
+            qqlist::download_playlist_tracks_cmd,
+            // 网易云音乐
+            netease::grab_netease_login_cmd,
+            netease::list_netease_playlists_cmd,
+            netease::import_netease_playlist_cmd,
+            netease::search_netease_cmd,
+            netease::download_netease_cmd,
+        ])
+        .setup(|app| {
+            // 诊断：列出所有窗口及其 URL
+            if let Some(win) = app.get_webview_window("main") {
+                let url = win.url();
+                println!("[diag] main window found, url = {:?}", url);
+            } else {
+                println!("[diag] WARNING: main window NOT found!");
+                let wins = app.webview_windows();
+                println!("[diag] available windows: {:?}", wins.keys().collect::<Vec<_>>());
+            }
+            Ok(())
+        })
+        .run(tauri::generate_context!())
+        .expect("error while running tauri application");
+}

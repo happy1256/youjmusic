@@ -1,0 +1,275 @@
+/* 本地音乐页: 一首一行的列表 */
+
+.library-view {
+  display: flex;
+  flex-direction: column;
+}
+
+.lib-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.lib-filter {
+  width: 210px;
+  padding: 9px 15px;
+  font-size: 13px;
+}
+
+.lib-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.lib-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  border-radius: 13px;
+  transition: background 0.14s ease;
+}
+.lib-row:hover {
+  background: rgba(255, 255, 255, 0.055);
+}
+.lib-row.current {
+  background: var(--brand-soft);
+}
+
+.lib-row-play {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-3);
+  font-size: 12px;
+  transition: all 0.15s ease;
+}
+.lib-row:hover .lib-row-play {
+  background: var(--brand-grad);
+  color: #2b1a00;
+}
+[data-theme="mint"] .lib-row:hover .lib-row-play {
+  color: #04201a;
+}
+.lib-row.current .lib-row-play {
+  color: var(--brand);
+}
+
+.lib-row-cover {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  box-shadow: var(--sh-sm);
+}
+
+.lib-row-info {
+  flex: 1;
+  min-width: 0;
+}
+.lib-row-title {
+  font-size: 13.5px;
+  font-weight: 550;
+  color: var(--text);
+}
+.lib-row.current .lib-row-title {
+  color: var(--brand);
+  font-weight: 650;
+}
+.lib-row-meta {
+  font-size: 12px;
+  color: var(--text-3);
+  margin-top: 3px;
+}
+
+.lib-badges {
+  display: inline-flex;
+  gap: 5px;
+  flex-shrink: 0;
+}
+.lib-badge {
+  min-width: 19px;
+  height: 19px;
+  padding: 0 5px;
+  border-radius: 6px;
+  font-size: 10.5px;
+  font-weight: 650;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.lib-badge.lyric {
+  background: var(--mint-soft);
+  color: var(--mint);
+}
+.lib-badge.cover {
+  background: var(--brand-soft);
+  color: var(--brand);
+}
+
+.lib-row-ext,
+.lib-row-size {
+  width: 56px;
+  flex-shrink: 0;
+  font-size: 11.5px;
+  color: var(--text-3);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.lib-row-index {
+  width: 26px;
+  flex-shrink: 0;
+  font-size: 11.5px;
+  color: var(--text-3);
+  text-align: right;
+  opacity: 0.6;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 删除按钮: hover 变红 */
+.row-btn-del:hover:not(:disabled) {
+  background: var(--danger-soft);
+  color: var(--danger);
+  border-color: rgba(255, 111, 111, 0.32);
+  box-shadow: none;
+}
+
+/* 空态 */
+.lib-empty {
+  padding: 64px 20px;
+  text-align: center;
+}
+.lib-empty-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+  margin-top: 12px;
+}
+.lib-empty-sub {
+  font-size: 12.5px;
+  color: var(--text-3);
+  margin-top: 7px;
+  line-height: 1.7;
+}
+
+@media (max-width: 900px) {
+  .lib-filter {
+    width: 130px;
+  }
+  .lib-row-ext,
+  .lib-row-size {
+    display: none;
+  }
+  .lib-badges {
+    display: none;
+  }
+}
+
+/* 下一首播放 */
+.row-btn-next:hover:not(:disabled) {
+  background: var(--mint-soft);
+  color: var(--mint);
+  border-color: rgba(99, 216, 198, 0.3);
+  box-shadow: none;
+}
+
+
+/* ============================================================
+   最近播放
+   ============================================================ */
+.recent-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.recent-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background 0.14s ease;
+}
+.recent-row:hover {
+  background: var(--glass-hover);
+}
+.recent-row.current {
+  background: var(--brand-soft);
+}
+.recent-index {
+  width: 24px;
+  flex-shrink: 0;
+  text-align: center;
+  font-size: 11.5px;
+  color: var(--brand);
+  font-variant-numeric: tabular-nums;
+}
+.recent-cover {
+  width: 42px;
+  height: 42px;
+  border-radius: 9px;
+  flex-shrink: 0;
+}
+.recent-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.recent-title {
+  font-size: 13px;
+  font-weight: 550;
+  color: var(--text);
+}
+.recent-artist {
+  font-size: 11.5px;
+  color: var(--text-3);
+}
+.recent-when {
+  flex-shrink: 0;
+  font-size: 11px;
+  color: var(--text-3);
+}
+.recent-foot {
+  margin-top: 14px;
+  font-size: 11.5px;
+  color: var(--text-3);
+}
+
+/* 按歌手分组浏览 */
+.ghost-btn.active {
+  background: var(--brand-soft);
+  color: var(--brand);
+  border-color: transparent;
+}
+.lib-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.lib-group-head {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  padding: 4px 12px 7px;
+  border-bottom: 1px solid var(--stroke);
+  margin-bottom: 5px;
+}
+.lib-group-name {
+  font-size: 13.5px;
+  font-weight: 680;
+  color: var(--brand);
+}
+.lib-group-count {
+  font-size: 11px;
+  color: var(--text-3);
+}
+.lib-row.simple {
+  cursor: pointer;
+}

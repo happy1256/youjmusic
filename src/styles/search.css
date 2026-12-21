@@ -1,0 +1,488 @@
+/* 搜索页 */
+
+.search-view {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* ---------------- 顶部 Hero ---------------- */
+
+.search-hero {
+  text-align: center;
+  padding: 30px 24px 22px;
+  border-radius: var(--r-xl);
+  background:
+    radial-gradient(700px 220px at 88% -30%, var(--glow-a), transparent 68%),
+    radial-gradient(560px 200px at 10% 120%, var(--glow-b), transparent 70%),
+    linear-gradient(150deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.025));
+  border: 1px solid var(--stroke);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  margin-bottom: 18px;
+}
+
+.search-brand {
+  font-size: clamp(28px, 3.2vw, 38px);
+  font-weight: 800;
+  letter-spacing: 4px;
+  margin: 2px 0 24px;
+  display: inline-block;
+  /* 用主题品牌色: 亮色主题下也不会看不清 */
+  background: linear-gradient(100deg, var(--brand) 0%, var(--brand-2) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 6px 24px rgba(255, 168, 60, 0.25));
+}
+
+.search-bar {
+  max-width: 640px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 6px 6px 18px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid var(--stroke);
+  transition: all 0.18s ease;
+}
+.search-bar:focus-within {
+  border-color: rgba(255, 201, 60, 0.5);
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 0 0 4px rgba(255, 201, 60, 0.09);
+}
+.search-icon {
+  font-size: 14px;
+  opacity: 0.7;
+}
+.search-input {
+  flex: 1;
+  min-width: 0;
+  background: none;
+  border: none;
+  color: var(--text);
+  font-size: 14px;
+  padding: 8px 0;
+}
+.search-input::placeholder {
+  color: var(--text-3);
+}
+.search-go {
+  padding: 10px 24px;
+  border-radius: 99px;
+  background: var(--brand-grad);
+  color: #2b1a00;
+  font-size: 13.5px;
+  font-weight: 650;
+  box-shadow: var(--sh-brand);
+  transition: all 0.16s ease;
+}
+.search-go:hover:not(:disabled) {
+  filter: brightness(1.05);
+  transform: translateY(-1px);
+}
+.search-go:disabled {
+  opacity: 0.5;
+  box-shadow: none;
+  cursor: default;
+}
+
+.search-filters {
+  margin: 16px auto 0;
+  max-width: 760px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.filter-chip {
+  padding: 7px 15px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid transparent;
+  color: var(--text-2);
+  font-size: 12.5px;
+  transition: all 0.15s ease;
+}
+.filter-chip:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text);
+}
+.filter-chip.active {
+  background: var(--brand-soft);
+  border-color: rgba(255, 201, 60, 0.4);
+  color: var(--brand);
+  font-weight: 600;
+}
+.filter-divider {
+  width: 1px;
+  height: 18px;
+  background: var(--stroke);
+  margin: 0 4px;
+}
+
+/* ---------------- 提示 ---------------- */
+
+.search-tip {
+  padding: 10px 16px;
+  border-radius: 12px;
+  background: var(--mint-soft);
+  border: 1px solid rgba(99, 216, 198, 0.24);
+  color: var(--mint);
+  font-size: 12.5px;
+  margin-bottom: 12px;
+}
+.search-error {
+  padding: 10px 16px;
+  border-radius: 12px;
+  background: var(--danger-soft);
+  border: 1px solid rgba(255, 111, 111, 0.24);
+  color: var(--danger);
+  font-size: 12.5px;
+  margin-bottom: 12px;
+  word-break: break-all;
+}
+.result-meta {
+  font-size: 12.5px;
+  color: var(--text-3);
+  margin-bottom: 10px;
+  padding-left: 2px;
+}
+.result-meta b {
+  color: var(--brand);
+}
+.result-meta-sub {
+  margin-left: 8px;
+  color: var(--text-3);
+  opacity: 0.8;
+}
+
+/* ---------------- 结果列表 ---------------- */
+
+.song-list {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.song-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 12px;
+  border-radius: 14px;
+  transition: background 0.14s ease;
+}
+.song-row:hover {
+  background: rgba(255, 255, 255, 0.055);
+}
+
+.song-cover-wrap {
+  position: relative;
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  border-radius: 11px;
+  overflow: hidden;
+  padding: 0;
+}
+.song-cover {
+  width: 46px;
+  height: 46px;
+}
+.song-play-mask {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(10, 6, 16, 0.55);
+  color: #fff;
+  font-size: 14px;
+  opacity: 0;
+  transition: opacity 0.16s ease;
+  backdrop-filter: blur(1px);
+}
+.song-cover-wrap:hover .song-play-mask {
+  opacity: 1;
+}
+
+.song-info {
+  flex: 1;
+  min-width: 0;
+}
+.song-name {
+  font-size: 13.5px;
+  font-weight: 550;
+  color: var(--text);
+  line-height: 1.4;
+}
+.song-subtitle {
+  color: var(--text-3);
+  font-weight: 400;
+  font-size: 12px;
+}
+.song-singer {
+  font-size: 12px;
+  color: var(--text-3);
+  margin-top: 3px;
+}
+.song-album {
+  opacity: 0.75;
+}
+
+.song-quality {
+  width: 52px;
+  flex-shrink: 0;
+}
+.quality-badge {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  background: rgba(255, 255, 255, 0.09);
+  color: var(--text-2);
+}
+.quality-badge.flac {
+  background: rgba(255, 201, 60, 0.16);
+  color: var(--brand);
+}
+
+.song-duration,
+.song-size {
+  width: 58px;
+  flex-shrink: 0;
+  font-size: 12px;
+  color: var(--text-3);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.song-actions {
+  width: 108px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.row-state {
+  font-size: 11px;
+  color: var(--text-3);
+  white-space: nowrap;
+}
+.row-state.ok {
+  color: var(--mint);
+}
+.row-state.err {
+  color: var(--danger);
+}
+.row-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid var(--stroke);
+  color: var(--text-2);
+  font-size: 13px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+  flex-shrink: 0;
+}
+.row-btn:hover:not(:disabled) {
+  background: var(--brand-grad);
+  color: #2b1a00;
+  border-color: transparent;
+  box-shadow: var(--sh-brand);
+}
+.row-btn:disabled {
+  opacity: 0.32;
+  cursor: default;
+}
+
+/* ---------------- 空态 ---------------- */
+
+.search-empty {
+  padding: 60px 20px;
+  text-align: center;
+}
+.search-empty-icon {
+  font-size: 46px;
+  margin-bottom: 14px;
+  filter: drop-shadow(0 10px 24px rgba(255, 168, 60, 0.32));
+}
+.search-empty-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+.search-empty-sub {
+  font-size: 12.5px;
+  color: var(--text-3);
+}
+
+@media (max-width: 980px) {
+  .song-quality,
+  .song-size {
+    display: none;
+  }
+  .song-actions {
+    width: 80px;
+  }
+}
+
+/* 音质徽章: ogg 档 */
+.quality-badge.ogg {
+  background: var(--mint-soft);
+  color: var(--mint);
+}
+
+/* ============================================================
+   音源切换 (QQ / 网易云)
+   ============================================================ */
+
+.src-switch {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.src-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 18px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--stroke);
+  color: var(--text-2);
+  font-size: 13px;
+  font-weight: 550;
+  transition: all 0.16s ease;
+}
+.src-btn:hover {
+  background: var(--glass-hover);
+  color: var(--text);
+}
+.src-btn.active {
+  background: var(--brand-soft);
+  border-color: rgba(255, 201, 60, 0.45);
+  color: var(--brand);
+  font-weight: 650;
+}
+[data-theme="mint"] .src-btn.active {
+  border-color: rgba(62, 224, 176, 0.45);
+}
+.src-btn.off {
+  opacity: 0.62;
+}
+.src-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.src-dot.qq {
+  background: #31c27c;
+}
+.src-dot.ne {
+  background: #ff3a3a;
+}
+.src-off {
+  font-size: 10.5px;
+  color: var(--text-3);
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.filter-note {
+  font-size: 11.5px;
+  color: var(--text-3);
+}
+
+/* 列表里的来源标签 */
+.src-tag {
+  display: inline-block;
+  margin-right: 6px;
+  padding: 1px 6px;
+  border-radius: 5px;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  vertical-align: 1.5px;
+}
+.src-tag.qq {
+  background: rgba(49, 194, 124, 0.16);
+  color: #4fd68f;
+  border: 1px solid rgba(49, 194, 124, 0.28);
+}
+.src-tag.ne {
+  background: rgba(255, 58, 58, 0.15);
+  color: #ff7a7a;
+  border: 1px solid rgba(255, 58, 58, 0.28);
+}
+
+/* 网易云音质徽章 */
+.quality-badge.ne {
+  background: rgba(255, 58, 58, 0.15);
+  color: #ff8080;
+}
+
+/* 混合来源标签 */
+.src-tag.mix {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-2);
+  border: 1px solid var(--stroke);
+}
+
+/* 搜索历史 */
+.search-history {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  margin: -6px 0 16px;
+}
+.sh-label {
+  font-size: 11px;
+  color: var(--text-3);
+  margin-right: 2px;
+}
+.sh-chip {
+  max-width: 180px;
+  padding: 5px 11px;
+  border-radius: 99px;
+  background: var(--glass);
+  border: 1px solid var(--stroke);
+  color: var(--text-2);
+  font-size: 11.5px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: all 0.14s ease;
+}
+.sh-chip:hover {
+  background: var(--brand-soft);
+  border-color: transparent;
+  color: var(--brand);
+}
+.sh-clear {
+  margin-left: 4px;
+  font-size: 11px;
+  color: var(--text-3);
+  background: transparent;
+  border: none;
+  padding: 4px 6px;
+}
+.sh-clear:hover {
+  color: var(--danger);
+}
