@@ -19,3 +19,6 @@ generated-images/
 *.log
 .DS_Store
 Thumbs.db
+
+# local release installer
+/release/
