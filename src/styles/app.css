@@ -2346,3 +2346,45 @@
   color: #c62f2f;
   border-color: rgba(206, 48, 48, 0.26);
 }
+
+/* 侧边栏: GitHub 开源主页入口 (主题切换按钮上方) */
+.gh-link {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: 13px;
+  background: var(--glass);
+  border: 1px solid var(--stroke);
+  color: var(--text-2);
+  font-size: 12.5px;
+  transition: all 0.16s ease;
+}
+.gh-link:hover {
+  background: var(--glass-hover);
+  color: var(--text);
+}
+.gh-icon {
+  flex-shrink: 0;
+}
+.gh-link:hover .gh-icon {
+  color: var(--brand);
+}
+.gh-link-text {
+  flex: 1;
+  text-align: left;
+}
+.gh-link-action {
+  font-size: 11px;
+  color: var(--text-3);
+}
+.gh-link:hover .gh-link-action {
+  color: var(--brand);
+}
+[data-theme="day"] .gh-link,
+[data-theme="cream"] .gh-link {
+  background: rgba(28, 20, 46, 0.05);
+  border-color: rgba(28, 20, 46, 0.13);
+}

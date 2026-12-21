@@ -19,6 +19,7 @@ import { ThemePicker } from "./components/ThemePicker";
 import { useSettings } from "./lib/settings";
 import { convertFileSrc } from "@tauri-apps/api/core";
 import { getCurrentWindow } from "@tauri-apps/api/window";
+import { openUrl } from "@tauri-apps/plugin-opener";
 import "./styles/app.css";
 import logoUrl from "./assets/logo.png";
 
@@ -86,6 +87,17 @@ function saveCache(key: string, v: unknown) {
 // 启动时立即判定一次: 有效直接复用, 过期已在上面的 readCache 里清除
 const INIT_QQ = readCache<LoginState>(CACHE_QQ);
 const INIT_NE = readCache<NeLogin>(CACHE_NE);
+
+const GITHUB_URL = "https://github.com/happy1256/youjmusic";
+
+/** 打开项目 GitHub 主页 */
+async function openGithub() {
+  try {
+    await openUrl(GITHUB_URL);
+  } catch {
+    window.open(GITHUB_URL, "_blank");
+  }
+}
 
 const NAV: { key: View; label: string; icon: string }[] = [
   { key: "search", label: "搜索下载", icon: "🔍" },
@@ -424,6 +436,25 @@ function Shell() {
               </button>
             ))}
           </nav>
+
+          <button
+            className="gh-link"
+            onClick={() => void openGithub()}
+            title="打开 GitHub 开源主页"
+          >
+            <svg
+              className="gh-icon"
+              viewBox="0 0 24 24"
+              width="17"
+              height="17"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.8.1-.8.1-.8 1.2.1 1.9 1.3 1.9 1.3 1.1 1.9 3 1.3 3.7 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3z" />
+            </svg>
+            <span className="gh-link-text">GitHub 开源主页</span>
+            <span className="gh-link-action">跳转 ↗</span>
+          </button>
 
           <button
             className="theme-toggle"

@@ -72,7 +72,7 @@
 
 前往 [Releases](../../releases) 下载 Windows 安装包：
 
-- `youjmusic_0.1.0_x64-setup.exe`（NSIS 安装程序，推荐）
+- `youjmusic_0.1.1_x64-setup.exe`（NSIS 安装程序，推荐）
 
 双击安装后启动「柚见音乐」即可使用。系统要求：**Windows 10 / 11（x64）**，系统自带 WebView2 运行时。
 
@@ -114,7 +114,7 @@ npm run tauri build
 
 构建完成后，安装包位于：
 
-- `src-tauri/target/release/bundle/nsis/youjmusic_0.1.0_x64-setup.exe`
+- `src-tauri/target/release/bundle/nsis/youjmusic_0.1.1_x64-setup.exe`
 
 ### 技术栈
 
